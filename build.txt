@@ -1,0 +1,20 @@
+iso: renga-2026.12.23-claude-bridge-preview-anyboot.iso
+name: 2026.12.23-claude-bridge-preview
+title: Renga 2026.12.23-claude-bridge-preview
+profile: renga-anyboot
+revision: hrev60381+1848 (Renga d28fa1a8 2026-12-23)
+sweep: none on this exact image; ce/main a569673e4 passed the four-way sweep on 2026-12-19
+notes:
+- **Preview for trying Claude Code on Renga.** It has this month's merged work (ce/main of 2026-12-19) plus the pieces below. The 54 pull requests still waiting are not in it.
+- **Renga Bridge** (`renga_bridge` in Terminal): lets an AI assistant such as Claude Code read Renga's logs and crash reports, take screenshots and run native commands. Everything is off until you turn it on. "commands" gives the assistant your full rights, including the disks.
+- **Fixed: a crash in the network stack** (PR #231), the likely cause of the Wi-Fi speed test crash on 2026-12-19.
+- **Fixed: `apk add bash` in the Linux shell failed**, and Linux programs could delete Renga's own files of the same name.
+- QEMU Tested: boots (BIOS and UEFI), the Linux shell's setup, installing Claude Code 2.1.357, connecting it to the bridge, a screenshot. Not tested: signing in to Claude Code, real hardware, Quasar with this image. No full test sweep was run on this exact image; ce/main's sweep passed on 2026-12-19.
+
+**Try Claude Code** (on an installed Renga; it needs about 1 GB free):
+
+1. In Terminal: `linux --setup` (once), then `renga_bridge on`, `renga_bridge allow logs`, `renga_bridge allow screenshots`
+2. In the Linux shell (type `linux`): `apk add bash curl libgcc libstdc++ ripgrep`
+3. `curl -fsSL https://claude.ai/install.sh | bash`
+4. `~/.local/bin/claude mcp add --scope user renga -- /boot/system/bin/renga_bridge stdio`
+5. `~/.local/bin/claude`, then `/login`
